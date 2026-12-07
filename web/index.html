@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>مترجم</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#" id="home" aria-label="الرئيسية">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" class="b-bg"/><path class="b-w" d="M8 20v0M12 15v10M16 11v18M20 16v8"/><path class="b-t" d="M25 14h8M25 20h6M25 26h8"/></svg>
+    <span>مترجم</span>
+  </a>
+  <div class="pills" id="pills"></div>
+</header>
+
+<div class="shell">
+  <aside class="lib" aria-label="المكتبة">
+    <div class="lib-head">
+      <h2>المكتبة</h2>
+      <button class="btn ghost sm" id="newBtn" type="button">+ ملف جديد</button>
+    </div>
+    <ul id="jobs" class="jobs"></ul>
+    <p class="empty" id="libEmpty">ما فيه ملفات لين الحين. ارفع أول مقطع وبيظهر هنا.</p>
+  </aside>
+
+  <main id="main">
+    <!-- upload view -->
+    <section id="upload" class="view">
+      <h1>افهم أي مقطع، بأي لغة</h1>
+      <p class="lead">دروس، سكتشات كوميدية، لقطات من مسلسلات: نص وترجمة ونبرة كل متحدث وشرح لما بين السطور. كل المعالجة تتم على هذا الجهاز، والملفات لا تغادره.</p>
+
+      <label class="drop" id="drop" for="fileInput">
+        <input type="file" id="fileInput" multiple accept="video/*,audio/*,.mkv,.opus,.amr,.m4a,.wma">
+        <svg class="wave" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true" id="waveSvg"></svg>
+        <strong>اسحب المقاطع أو الصوتيات هنا</strong>
+        <span>أو اضغط للاختيار · فيديو وصوت بكل الصيغ المعروفة</span>
+      </label>
+
+      <ul class="queue" id="picked"></ul>
+
+      <fieldset class="kinds" id="kinds">
+        <legend>نوع المقطع</legend>
+        <label class="kind"><input type="radio" name="kind" value="edu" checked><span><b>درس تعليمي</b><small>النقاط والمعلومات المهمة</small></span></label>
+        <label class="kind"><input type="radio" name="kind" value="comedy"><span><b>سكتش كوميدي</b><small>شرح النكت والتلاعب بالألفاظ</small></span></label>
+        <label class="kind"><input type="radio" name="kind" value="drama"><span><b>مسلسل أو فيلم</b><small>الشخصيات والعلاقات والمعاني الضمنية</small></span></label>
+        <label class="kind"><input type="radio" name="kind" value="general"><span><b>عام</b><small>محادثة، مقابلة، مقطع منوع</small></span></label>
+      </fieldset>
+
+      <div class="opts">
+        <div class="field">
+          <label for="source">لغة المقطع</label>
+          <select id="source"><option value="auto">اكتشاف تلقائي</option></select>
+        </div>
+        <div class="field">
+          <label for="target">الترجمة إلى</label>
+          <select id="target"></select>
+        </div>
+        <div class="field">
+          <span class="lbl" id="qLbl">الجودة</span>
+          <div class="seg" role="radiogroup" aria-labelledby="qLbl" id="quality">
+            <button type="button" role="radio" data-v="best" aria-checked="true">الأدق</button>
+            <button type="button" role="radio" data-v="balanced" aria-checked="false">متوازن</button>
+            <button type="button" role="radio" data-v="fast" aria-checked="false">سريع</button>
+          </div>
+        </div>
+        <div class="field toggles">
+          <label class="tg"><input type="checkbox" id="optEmotion" checked><span></span>تحليل النبرة</label>
+          <label class="tg"><input type="checkbox" id="optSpeakers" checked><span></span>تمييز المتحدثين</label>
+          <label class="tg"><input type="checkbox" id="optNormalize" checked><span></span>تصحيح الكلام المكسر</label>
+          <label class="tg"><input type="checkbox" id="optReport" checked><span></span>الشرح والتقرير</label>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="startBtn" type="button" disabled>ابدأ المعالجة</button>
+        <span class="hint" id="startHint"></span>
+      </div>
+    </section>
+
+    <!-- job view -->
+    <section id="job" class="view" hidden>
+      <div class="job-head">
+        <div>
+          <h1 id="jTitle"></h1>
+          <div class="chips" id="jChips"></div>
+        </div>
+        <div class="dl" id="jDl"></div>
+      </div>
+
+      <div id="jRun" class="run" hidden>
+        <div class="bar"><b id="jBar"></b></div>
+        <ol class="steps" id="jSteps"></ol>
+        <p class="hint">تقدر تقفل الصفحة، المعالجة تكمل وترجع تلقاها هنا.</p>
+      </div>
+      <div id="jErr" class="err" hidden></div>
+
+      <div id="jDone" hidden>
+        <div class="stage">
+          <div class="player" id="jPlayer"></div>
+          <div class="tl-wrap">
+            <div class="tl" id="jTl" role="slider" tabindex="0" aria-label="الخط الزمني للنبرة" aria-valuemin="0"><i id="jHead"></i></div>
+            <div class="legend" id="jLegend"></div>
+          </div>
+          <div class="live" id="jLive" aria-live="polite">
+            <div class="live-tone">
+              <span class="live-dot" id="lvDot"></span>
+              <div><small id="lvWho">النبرة الآن</small><strong id="lvTone">—</strong></div>
+              <div class="live-meter" title="نسبة الثقة"><b id="lvMeter"></b></div>
+              <span class="num" id="lvPct"></span>
+            </div>
+            <p class="live-o" id="lvO" dir="auto">شغّل المقطع وتظهر هنا الجملة الحالية ونبرتها.</p>
+            <p class="live-c" id="lvC" dir="auto"></p>
+            <p class="live-t" id="lvT" dir="auto"></p>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist" id="tabs">
+          <button role="tab" aria-selected="true" data-t="text">النص والترجمة</button>
+          <button role="tab" aria-selected="false" data-t="tone">النبرة</button>
+          <button role="tab" aria-selected="false" data-t="report">الشرح والتقرير</button>
+        </div>
+
+        <div class="pane" data-p="text">
+          <div class="tools">
+            <input type="search" id="q" placeholder="ابحث في النص أو الترجمة" aria-label="بحث">
+            <label class="tg"><input type="checkbox" id="follow" checked><span></span>تتبّع التشغيل</label>
+          </div>
+          <ol class="lines" id="lines"></ol>
+        </div>
+        <div class="pane" data-p="tone" hidden>
+          <div class="tone-grid">
+            <div><h3>توزيع النبرة</h3><div id="emoBars"></div></div>
+            <div id="spkBox"><h3>المتحدثون</h3><div id="spkBars"></div></div>
+            <div><h3>اللغات</h3><div id="langBars"></div></div>
+          </div>
+          <h3>لحظات لافتة</h3>
+          <ol class="moments" id="moments"></ol>
+          <p class="hint">النبرة تُقدَّر من الصوت فقط، وهي مؤشر وليست حكماً أو تشخيصاً.</p>
+        </div>
+        <div class="pane" data-p="report" hidden>
+          <article class="prose" id="report"></article>
+          <ul class="notes" id="notes"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
