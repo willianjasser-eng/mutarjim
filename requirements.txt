@@ -1,0 +1,16 @@
+fastapi>=0.115,<1
+starlette>=0.40
+uvicorn>=0.29
+faster-whisper>=1.1.0
+transformers>=4.44,<5
+sentencepiece>=0.2
+protobuf>=4
+accelerate>=0.30
+huggingface_hub>=0.24
+funasr>=1.1.6
+modelscope>=1.15
+numpy>=1.26
+soundfile>=0.12
+speechbrain>=1.0
+scikit-learn>=1.2
+pywebview>=5.1

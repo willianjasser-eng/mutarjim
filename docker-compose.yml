@@ -1,0 +1,31 @@
+# Run:            docker compose up -d
+# First time only (internet): docker compose run --rm mutarjim python download_models.py
+#                             docker compose exec ollama ollama pull qwen2.5:7b
+# For NVIDIA GPU: build with  --build-arg TORCH_INDEX=https://download.pytorch.org/whl/cu121
+#                 and uncomment the "deploy" blocks.
+services:
+  mutarjim:
+    build: .
+    ports:
+      - "127.0.0.1:7860:7860"     # this computer only
+    volumes:
+      - ./models:/app/models
+      - ./data:/app/data
+    environment:
+      - MUTARJIM_LLM=qwen2.5:7b
+    depends_on: [ollama]
+    restart: unless-stopped
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices: [{driver: nvidia, count: all, capabilities: [gpu]}]
+
+  ollama:
+    image: ollama/ollama
+    volumes:
+      - ./ollama:/root/.ollama
+    restart: unless-stopped
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices: [{driver: nvidia, count: all, capabilities: [gpu]}]
