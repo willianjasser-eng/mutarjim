@@ -1,0 +1,10 @@
+models/
+data/jobs/
+data/uploads/
+data/webview/
+data/*.log
+.venv/
+.env
+bin/
+ollama/
+__pycache__/
