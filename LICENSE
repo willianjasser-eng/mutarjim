@@ -1,0 +1,37 @@
+جميع الحقوق محفوظة © 2026 محمود عبدالقادر محمود علي
+
+هذا البرنامج ("مترجم") وكوده المصدري وتصميمه وملفاته ووثائقه ملك حصري لمحمود عبدالقادر محمود علي.
+
+يُمنع نسخ البرنامج أو أي جزء منه، أو تعديله، أو دمجه في عمل آخر، أو نشره، أو توزيعه، أو ترخيصه من الباطن، أو بيعه، أو استخدامه لأغراض تجارية، بأي وسيلة كانت، إلا بإذن كتابي مسبق من المالك.
+
+الاطلاع على هذا المستودع لا يمنح أي حق أو ترخيص لاستخدام البرنامج، إلا ما يمنحه المالك صراحةً وكتابياً.
+
+المكونات الخارجية:
+المكونات التالية ليست مملوكة للمالك، وتبقى خاضعة لتراخيص أصحابها:
+- الخطوط في المجلد web/fonts (IBM Plex) بموجب رخصة SIL Open Font License، والنص في web/fonts/OFL-LICENSE.txt.
+- نماذج الذكاء الاصطناعي التي تُنزَّل وقت التثبيت (Whisper، MMS، NLLB، Kreyòl-MT، emotion2vec، SpeechBrain، Qwen)، ولكل منها رخصته الخاصة.
+- مكتبات البرمجة المذكورة في requirements.txt، ولكل منها رخصته الخاصة.
+
+يُقدَّم البرنامج "كما هو"، دون أي ضمان صريح أو ضمني. ولا يتحمل المالك أي مسؤولية عن أي ضرر ينتج عن استخدامه.
+
+للتواصل وطلب الإذن: عبر حساب المالك على GitHub (willianjasser-eng).
+
+---
+
+Copyright © 2026 Mahmoud Abdulqader Mahmoud Ali. All rights reserved.
+
+This software ("Mutarjim"), including its source code, design, files and documentation, is the exclusive property of Mahmoud Abdulqader Mahmoud Ali.
+
+No part of this software may be copied, modified, merged, published, distributed, sublicensed, sold or used for commercial purposes, by any means, without prior written permission from the owner.
+
+Access to this repository does not grant any right or license to use the software, except as expressly granted in writing by the owner.
+
+Third-party components:
+The following components are not owned by the copyright holder and remain subject to their own licenses:
+- Fonts in web/fonts (IBM Plex), under the SIL Open Font License (see web/fonts/OFL-LICENSE.txt).
+- AI models downloaded at install time (Whisper, MMS, NLLB, Kreyòl-MT, emotion2vec, SpeechBrain, Qwen), each under its own license.
+- Software libraries listed in requirements.txt, each under its own license.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. IN NO EVENT SHALL THE OWNER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF THE SOFTWARE.
+
+Contact for permissions: the owner's GitHub account (willianjasser-eng).
